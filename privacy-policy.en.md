@@ -4,7 +4,7 @@
 **Data Controller:** Erhan Serin
 **Contact:** studioperaturkey@gmail.com
 **Effective date:** 31 May 2026
-**Last updated:** 11 October 2026
+**Last updated:** 13 October 2026
 
 > This policy is written in line with the EU General Data Protection
 > Regulation (GDPR), the GDPR-K rules covering children under 16,
@@ -18,7 +18,8 @@
 Kids Time Planner is a mobile app **designed for parents to manage their
 children's daily task schedules**. Accounts are opened by parents; children
 do not sign up themselves. A parent may optionally give a child a sign-in on
-the child's own device (see 2.3). The app:
+the child's own device (see 2.3) and invite a second parent to the family
+(see 2.4). The app:
 
 - Stores child data **only as entered by the parent** (name, emoji, task
   data).
@@ -37,7 +38,7 @@ the child's own device (see 2.3). The app:
 | Display name | Signup / Google or Apple profile | In-app greeting | While the account is active |
 | Password | Signup form | Authentication | Stored encrypted by Firebase; plain text is never stored |
 | Premium subscription status | Google Play / Apple App Store | Access to premium features | While the account is active |
-| FCM device token | Your device (Firebase Messaging) | Task completion notifications, weekly digest | Until the device is replaced or the account is deleted |
+| FCM device token | Your device (Firebase Messaging) | Task completion and reward request notifications | Until the device is replaced or the account is deleted |
 | PIN verifier | Local device setting | Restrict access to the parent panel | Local only (SharedPreferences); stored as a salted hash |
 
 ### 2.2 Child data (entered by the parent)
@@ -46,10 +47,11 @@ the child's own device (see 2.3). The app:
 |---|---|---|
 | Child name or nickname | Profile identification | Until the profile is deleted |
 | Emoji / avatar choice | Visual identification | Until the profile is deleted |
-| Tasks, completion logs, stars, rewards, routines | Core app functionality | While the account is active |
+| Tasks, completion logs, stars, rewards, reward requests (the reward a child asks for with stars and the parent's decision), routines | Core app functionality | While the account is active |
 
-Child data is bound exclusively to the parent's Firebase UID. No other
-parent can access this data (enforced server-side by Firestore Security Rules).
+Child data is bound exclusively to the parent's (account manager's) Firebase
+UID. Apart from a co-parent invited by the account manager (see 2.4), no one
+can access this data (enforced server-side by Firestore Security Rules).
 
 ### 2.3 Child sign-in on the child's own device (optional)
 
@@ -64,10 +66,37 @@ child profile in the parent panel.
 | FCM device token of the child's device | Child's device | Task reminders on that device | Until sign-in is removed or the profile/account is deleted |
 
 A child account can only read the tasks, rewards and goals of its own
-profile and mark its own tasks as completed. It cannot open the parent
-panel, make purchases, change settings, or see other children.
+profile, mark its own tasks as completed, and ask the parent for a reward
+with its stars (the parent approves or declines the request). It cannot open
+the parent panel, make purchases, change settings, or see other children.
 
-### 2.4 Automatically collected data
+### 2.4 Second parent — family sharing (optional)
+
+If the account manager (the parent who opened the account) has a Premium
+membership, they can invite a second parent (co-parent) to the family. The
+co-parent signs in with their own account and enters a one-time invite code
+created by the account manager. Nothing is created unless the account manager
+creates an invite code.
+
+| Data | Source | Purpose | Retention |
+|---|---|---|---|
+| Invite code (6 digits) | Account manager's parent panel | Letting the co-parent join the family | At most 24 hours; deleted immediately when used, replaced by a new code, or when the account is deleted |
+| Co-parent's email address and display name | Co-parent's account | Showing the account manager who is connected on the Family screen | Until the co-parent is removed, leaves, or either account is deleted |
+| Join date | Server | Membership record | Same as above |
+| Code attempt counter | Server | Preventing codes from being guessed (at most 10 attempts per hour) | Deleted on a successful join; otherwise reset after one hour |
+| FCM token of the co-parent's device | Co-parent's device | Sending task completion and reward request notifications to both parents | Until the co-parent is removed, leaves, or signs out |
+
+The co-parent sees and can edit **the same child data** as the account
+manager (profiles, tasks, approvals, rewards, routines, statistics) and can
+also manage the children's own-device sign-ins. They cannot manage the
+subscription or delete the account manager's account. The account manager can
+remove the co-parent at any time, and the co-parent can leave at any time;
+access ends immediately and the child data stays with the account manager.
+
+This is sharing the account manager chooses to do with another adult in
+their family; it is not sharing data with third parties.
+
+### 2.5 Automatically collected data
 
 | Data | Purpose | Retention |
 |---|---|---|
@@ -90,6 +119,9 @@ The following data processors are used solely to operate the service:
 | Sign in with Apple | Email (may be a private relay address) + name | Login | Apple privacy policy |
 | Google Sign-In | Email + name | One-tap login | Google Account policy |
 
+If the account manager invites a co-parent, child data is also shared with
+that parent (see 2.4); this is family sharing started by the user.
+
 We may disclose data to lawful authorities when legally required
 (e.g., a court order).
 
@@ -104,7 +136,11 @@ We may disclose data to lawful authorities when legally required
   advertising SDKs.
 - The premium subscription purchase flow is **accessible only from the
   parent panel, protected by a PIN**; purchases cannot be initiated in
-  child mode.
+  child mode. A co-parent cannot make purchases either; the subscription
+  belongs to the account manager.
+- Only adults (the account manager and a co-parent they invite) can access
+  child data; a child account cannot become a co-parent or create a family
+  invite code.
 
 ## 5. Where your data is stored
 
@@ -119,9 +155,15 @@ Standard Contractual Clauses (SCCs).
 - Data is retained while the account is active.
 - When the parent removes a child sign-in or deletes a child profile, the
   related child sign-in account is deleted immediately.
-- When the account is deleted, all user data (user document, child profiles,
-  child sign-in accounts, task history, FCM tokens, OTP history) is permanently deleted
-  **within 30 days**.
+- When a co-parent is removed or leaves, their membership record and the
+  device tokens they registered with the family are deleted immediately.
+- When the account manager's account is deleted, all user data (user
+  document, child profiles, reward requests, child sign-in accounts, family
+  memberships and invite codes, task history, FCM tokens, OTP history) is
+  permanently deleted **within 30 days**, and the co-parent's connection to
+  the family is removed.
+- When a co-parent deletes their own account, only their account and family
+  membership are deleted; the child data stays with the account manager.
 - Records subject to legal retention obligations (e.g., purchase receipts)
   are archived for the period required by law.
 
@@ -145,7 +187,12 @@ to requests within **30 days**.
 
 - All traffic is encrypted with TLS (HTTPS).
 - Firestore Security Rules enforce that users can only access their own
-  data; cross-account access is denied server-side.
+  data; cross-account access is denied server-side. A co-parent's access is
+  valid only while their family membership record exists; a removed person
+  loses access immediately and their sessions are revoked.
+- Family invite codes are generated randomly on the server, valid for 24
+  hours and single-use; guessing attempts are limited to 10 per hour per
+  account.
 - Passwords are hashed with bcrypt by Firebase Auth; plain text passwords
   are never visible.
 - The parent PIN is hashed on-device with SHA-256 + salt + 10,000 PBKDF2

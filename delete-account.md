@@ -20,12 +20,18 @@ email address of your account to **studioperaturkey@gmail.com** with the subject
 ## What is deleted
 
 - Parent account (email address, display name, sign-in record)
-- All child profiles, tasks, completion history, stars, rewards, routines and goals
+- All child profiles, tasks, completion history, stars, rewards, reward requests, routines and goals
 - Child sign-in accounts created for the children's own devices
+- Family sharing: the co-parent's connection to the family and any open invite codes
 - Device notification tokens
 - Any old files stored for the account
 
 Deletion starts immediately and is completed **within 30 days**.
+
+**If you are a co-parent** (you joined someone else's family with an invite
+code): deleting your account removes only your own account and your family
+membership. The children's data belongs to the account manager and is not
+deleted.
 
 ## What may be kept
 
@@ -40,6 +46,8 @@ Deletion starts immediately and is completed **within 30 days**.
 - **A child profile and its data:** Settings → choose the child → delete.
 - **A child's own-device sign-in:** Settings → the child's device sign-in → remove.
 - **Tasks:** swipe a task in the parent task list to delete it.
+- **Remove a co-parent:** Settings → Family → remove (account manager).
+- **Leave a family:** Settings → Family → Leave family (co-parent).
 
 ---
 
@@ -60,12 +68,17 @@ Deletion starts immediately and is completed **within 30 days**.
 ## Neler silinir
 
 - Ebeveyn hesabı (e-posta adresi, görünen ad, giriş kaydı)
-- Tüm çocuk profilleri, görevler, tamamlama geçmişi, yıldızlar, ödüller, rutinler ve hedefler
+- Tüm çocuk profilleri, görevler, tamamlama geçmişi, yıldızlar, ödüller, ödül istekleri, rutinler ve hedefler
 - Çocukların kendi cihazları için oluşturulan çocuk giriş hesapları
+- Aile hesabı: ortak ebeveynin aileyle bağlantısı ve açık davet kodları
 - Cihaz bildirim token'ları
 - Hesaba ait eski dosyalar
 
 Silme hemen başlar ve **30 gün içinde** tamamlanır.
+
+**Ortak ebeveynsen** (başka birinin ailesine davet koduyla katıldıysan):
+hesabını silmek yalnızca kendi hesabını ve aile üyeliğini siler. Çocukların
+verisi hesap yöneticisine aittir ve silinmez.
 
 ## Neler saklanabilir
 
@@ -80,3 +93,5 @@ Silme hemen başlar ve **30 gün içinde** tamamlanır.
 - **Bir çocuk profili ve verileri:** Ayarlar → çocuğu seç → sil.
 - **Çocuğun kendi cihazından girişi:** Ayarlar → çocuğun cihaz girişi → kaldır.
 - **Görevler:** ebeveyn görev listesinde görevi kaydırarak sil.
+- **Ortak ebeveyni çıkarmak:** Ayarlar → Aile → aileden çıkar (hesap yöneticisi).
+- **Aileden ayrılmak:** Ayarlar → Aile → Aileden ayrıl (ortak ebeveyn).
