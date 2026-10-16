@@ -4,7 +4,7 @@
 **Veri Sorumlusu:** Erhan Serin
 **İletişim:** studioperaturkey@gmail.com
 **Yürürlük tarihi:** 31 Mayıs 2026
-**Son güncelleme:** 13 Ekim 2026
+**Son güncelleme:** 16 Ekim 2026
 
 > Bu politika, KVKK (6698 sayılı Kişisel Verilerin Korunması Kanunu), GDPR ve
 > GDPR-K (16 yaş altı veriler), Google Play Families Policy ve COPPA prensipleri
@@ -46,7 +46,7 @@ edebilir (bkz. 2.4). Uygulama:
 |---|---|---|
 | Çocuğun adı veya takma adı | Profili tanıma | Profil silinene kadar |
 | Emoji / avatar seçimi | Görsel tanım | Profil silinene kadar |
-| Görevler, tamamlanma kayıtları, yıldızlar, ödüller, ödül istekleri (çocuğun yıldızlarıyla istediği ödül ve ebeveynin kararı), rutinler | Uygulamanın temel işlevi | Hesap aktif olduğu sürece |
+| Görevler, tamamlanma kayıtları, yıldızlar, ödüller, ödül istekleri (çocuğun yıldızlarıyla istediği ödül ve ebeveynin kararı), ek süre istekleri (görev sırasında istenen 5–15 dk ve ebeveynin kararı), rutinler | Uygulamanın temel işlevi | Hesap aktif olduğu sürece |
 
 Çocuk verisi yalnızca ebeveynin (hesap yöneticisinin) Firebase UID'sine
 bağlıdır. Hesap yöneticisinin davet ettiği ortak ebeveyn (bkz. 2.4) dışında
@@ -67,8 +67,8 @@ profilini** açabilmesine izin verebilir. Ebeveyn bunu ebeveyn panelinde bir
 
 Çocuk hesabı yalnızca kendi profiline ait görevleri, ödülleri ve hedefleri
 görebilir, kendi görevlerini tamamlandı olarak işaretleyebilir ve
-yıldızlarıyla ebeveyninden ödül isteyebilir (isteği ebeveyn onaylar ya da
-reddeder). Ebeveyn panelini açamaz, satın alma yapamaz, ayarları
+yıldızlarıyla ebeveyninden ödül, görev sırasında da ek süre isteyebilir
+(istekleri ebeveyn onaylar ya da reddeder). Ebeveyn panelini açamaz, satın alma yapamaz, ayarları
 değiştiremez, diğer çocukları göremez.
 
 ### 2.4 İkinci ebeveyn — aile hesabı (isteğe bağlı)
@@ -158,7 +158,7 @@ veri aktarımı** söz konusudur. Google, GDPR Standart Sözleşme Maddeleri (SC
 - Ortak ebeveyn aileden çıkarıldığında veya ayrıldığında üyelik kaydı ve
   ortak ebeveynin aileye kayıtlı cihaz token'ları hemen silinir.
 - Hesap yöneticisinin hesabı silindiğinde **30 gün içinde** tüm kullanıcı
-  verisi (kullanıcı belgesi, çocuk profilleri, ödül istekleri, çocuk giriş
+  verisi (kullanıcı belgesi, çocuk profilleri, ödül ve ek süre istekleri, çocuk giriş
   hesapları, aile üyelikleri ve davet kodları, görev geçmişi, FCM token'ları,
   OTP geçmişi) kalıcı olarak silinir; ortak ebeveynin aileyle bağlantısı da
   kaldırılır.

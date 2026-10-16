@@ -4,7 +4,7 @@
 **Data Controller:** Erhan Serin
 **Contact:** studioperaturkey@gmail.com
 **Effective date:** 31 May 2026
-**Last updated:** 13 October 2026
+**Last updated:** 16 October 2026
 
 > This policy is written in line with the EU General Data Protection
 > Regulation (GDPR), the GDPR-K rules covering children under 16,
@@ -47,7 +47,7 @@ the child's own device (see 2.3) and invite a second parent to the family
 |---|---|---|
 | Child name or nickname | Profile identification | Until the profile is deleted |
 | Emoji / avatar choice | Visual identification | Until the profile is deleted |
-| Tasks, completion logs, stars, rewards, reward requests (the reward a child asks for with stars and the parent's decision), routines | Core app functionality | While the account is active |
+| Tasks, completion logs, stars, rewards, reward requests (the reward a child asks for with stars and the parent's decision), more-time requests (5–15 extra minutes asked for during a task and the parent's decision), routines | Core app functionality | While the account is active |
 
 Child data is bound exclusively to the parent's (account manager's) Firebase
 UID. Apart from a co-parent invited by the account manager (see 2.4), no one
@@ -67,7 +67,8 @@ child profile in the parent panel.
 
 A child account can only read the tasks, rewards and goals of its own
 profile, mark its own tasks as completed, and ask the parent for a reward
-with its stars (the parent approves or declines the request). It cannot open
+with its stars and ask for more time during a task (the parent approves or
+declines each request). It cannot open
 the parent panel, make purchases, change settings, or see other children.
 
 ### 2.4 Second parent — family sharing (optional)
@@ -158,7 +159,7 @@ Standard Contractual Clauses (SCCs).
 - When a co-parent is removed or leaves, their membership record and the
   device tokens they registered with the family are deleted immediately.
 - When the account manager's account is deleted, all user data (user
-  document, child profiles, reward requests, child sign-in accounts, family
+  document, child profiles, reward and more-time requests, child sign-in accounts, family
   memberships and invite codes, task history, FCM tokens, OTP history) is
   permanently deleted **within 30 days**, and the co-parent's connection to
   the family is removed.

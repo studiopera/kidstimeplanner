@@ -20,7 +20,7 @@ email address of your account to **studioperaturkey@gmail.com** with the subject
 ## What is deleted
 
 - Parent account (email address, display name, sign-in record)
-- All child profiles, tasks, completion history, stars, rewards, reward requests, routines and goals
+- All child profiles, tasks, completion history, stars, rewards, reward and more-time requests, routines and goals
 - Child sign-in accounts created for the children's own devices
 - Family sharing: the co-parent's connection to the family and any open invite codes
 - Device notification tokens
@@ -68,7 +68,7 @@ deleted.
 ## Neler silinir
 
 - Ebeveyn hesabı (e-posta adresi, görünen ad, giriş kaydı)
-- Tüm çocuk profilleri, görevler, tamamlama geçmişi, yıldızlar, ödüller, ödül istekleri, rutinler ve hedefler
+- Tüm çocuk profilleri, görevler, tamamlama geçmişi, yıldızlar, ödüller, ödül ve ek süre istekleri, rutinler ve hedefler
 - Çocukların kendi cihazları için oluşturulan çocuk giriş hesapları
 - Aile hesabı: ortak ebeveynin aileyle bağlantısı ve açık davet kodları
 - Cihaz bildirim token'ları
