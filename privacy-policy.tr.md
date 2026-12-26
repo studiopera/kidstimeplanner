@@ -4,7 +4,7 @@
 **Veri Sorumlusu:** Erhan Serin
 **İletişim:** studioperaturkey@gmail.com
 **Yürürlük tarihi:** 31 Mayıs 2026
-**Son güncelleme:** 16 Ekim 2026
+**Son güncelleme:** 26 Aralık 2026
 
 > Bu politika, KVKK (6698 sayılı Kişisel Verilerin Korunması Kanunu), GDPR ve
 > GDPR-K (16 yaş altı veriler), Google Play Families Policy ve COPPA prensipleri
@@ -64,6 +64,8 @@ profilini** açabilmesine izin verebilir. Ebeveyn bunu ebeveyn panelinde bir
 | Ebeveynin belirlediği kullanıcı adı ve şifre | Ebeveyn paneli | Çocuğun girişi | Ebeveyn girişi kaldırana, profili veya hesabı silene kadar; şifre Firebase Auth tarafından hash'lenmiş olarak saklanır |
 | Çocuğun kendi Apple, Google veya e-posta hesabı (yalnızca ebeveyn o adrese davet gönderirse) | Ebeveyn paneli, ardından çocuğun girişi | Çocuğun girişi | Yukarıdakiyle aynı; davetteki e-posta adresi yalnızca davet kabul edilene veya kaldırılana kadar tutulur |
 | Çocuk cihazının FCM token'ı | Çocuğun cihazı | O cihazda görev hatırlatmaları | Giriş kaldırılana veya profil/hesap silinene kadar |
+| Eşleştirme kodu (8 haneli) | Ebeveyn paneli | Çocuğun cihazını (telefon, tablet veya saat) kullanıcı adı ve şifre yazmadan profiline bağlamak | 10 dakika geçerlidir; kullanılınca, yenisi üretilince veya çocuk girişi kaldırılınca silinir. Kullanılmayan kod, süresi dolduktan sonra en geç yaklaşık 25 saat içinde otomatik silinir |
+| Hatalı kod denemesi sayaçları: cihaz oturumunun kimliği, IP adresinin ve ağ bloğunun özeti (hash) | Sunucu, yalnızca hatalı kod girildiğinde | Kodların tahmin edilmesini önlemek | Son hatalı denemeden sonra en geç yaklaşık 25 saat içinde otomatik silinir; IP adresi bu kayıtlarda açık hâliyle tutulmaz |
 
 Çocuk hesabı yalnızca kendi profiline ait görevleri, ödülleri ve hedefleri
 görebilir, kendi görevlerini tamamlandı olarak işaretleyebilir ve
@@ -155,6 +157,8 @@ veri aktarımı** söz konusudur. Google, GDPR Standart Sözleşme Maddeleri (SC
 - Hesap aktif olduğu sürece veriler korunur.
 - Ebeveyn bir çocuk girişini kaldırdığında veya çocuk profilini sildiğinde
   ilgili çocuk giriş hesabı hemen silinir.
+- Cihaz eşleştirme kodları ve hatalı deneme sayaçları (IP özetleri dahil)
+  2.3'te belirtilen sürelerde otomatik silinir.
 - Ortak ebeveyn aileden çıkarıldığında veya ayrıldığında üyelik kaydı ve
   ortak ebeveynin aileye kayıtlı cihaz token'ları hemen silinir.
 - Hesap yöneticisinin hesabı silindiğinde **30 gün içinde** tüm kullanıcı
@@ -191,6 +195,9 @@ Taleplere en geç **30 gün içinde** yanıt verilir.
   aileden çıkarılan kişinin erişimi hemen kesilir ve oturumları sonlandırılır.
 - Aile davet kodları sunucuda rastgele üretilir, 24 saat geçerli ve tek
   kullanımlıktır; tahmin denemeleri hesap başına saatte 10 ile sınırlıdır.
+- Cihaz eşleştirme kodları sunucuda rastgele üretilir, 10 dakika geçerli ve
+  tek kullanımlıktır; hatalı denemeler oturum, IP adresi ve ağ başına
+  sınırlıdır (bkz. 2.3).
 - Parolalar Firebase Auth tarafından bcrypt ile saklanır; düz metin parola
   asla görülmez.
 - Ebeveyn PIN'i cihazda SHA-256 + salt + 10.000 PBKDF2 iterasyonu ile hash'lenir.

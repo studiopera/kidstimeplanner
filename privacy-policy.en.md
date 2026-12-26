@@ -4,7 +4,7 @@
 **Data Controller:** Erhan Serin
 **Contact:** studioperaturkey@gmail.com
 **Effective date:** 31 May 2026
-**Last updated:** 16 October 2026
+**Last updated:** 26 December 2026
 
 > This policy is written in line with the EU General Data Protection
 > Regulation (GDPR), the GDPR-K rules covering children under 16,
@@ -64,6 +64,8 @@ child profile in the parent panel.
 | Username and password chosen by the parent | Parent panel | Child sign-in | Until the parent removes the sign-in, deletes the profile, or deletes the account; the password is stored hashed by Firebase Auth |
 | Child's own Apple, Google or email account (only if the parent sends an invitation to that email address) | Parent panel, then the child's sign-in | Child sign-in | Same as above; the email address in the invitation is kept only until it is accepted or removed |
 | FCM device token of the child's device | Child's device | Task reminders on that device | Until sign-in is removed or the profile/account is deleted |
+| Pairing code (8 digits) | Parent panel | Connecting the child's device (phone, tablet or watch) to the profile without typing a username and password | Valid for 10 minutes; deleted when used, replaced by a new code, or when the child sign-in is removed. An unused code is deleted automatically within about 25 hours after it expires |
+| Failed code attempt counters: the device session's ID and a hash of the IP address and of its network block | Server, only when a wrong code is entered | Preventing codes from being guessed | Deleted automatically within about 25 hours after the last failed attempt; the IP address is not kept in readable form in these records |
 
 A child account can only read the tasks, rewards and goals of its own
 profile, mark its own tasks as completed, and ask the parent for a reward
@@ -156,6 +158,8 @@ Standard Contractual Clauses (SCCs).
 - Data is retained while the account is active.
 - When the parent removes a child sign-in or deletes a child profile, the
   related child sign-in account is deleted immediately.
+- Device pairing codes and failed attempt counters (including IP hashes) are
+  deleted automatically within the periods given in 2.3.
 - When a co-parent is removed or leaves, their membership record and the
   device tokens they registered with the family are deleted immediately.
 - When the account manager's account is deleted, all user data (user
@@ -194,6 +198,9 @@ to requests within **30 days**.
 - Family invite codes are generated randomly on the server, valid for 24
   hours and single-use; guessing attempts are limited to 10 per hour per
   account.
+- Device pairing codes are generated randomly on the server, valid for 10
+  minutes and single-use; failed attempts are limited per session, IP address
+  and network (see 2.3).
 - Passwords are hashed with bcrypt by Firebase Auth; plain text passwords
   are never visible.
 - The parent PIN is hashed on-device with SHA-256 + salt + 10,000 PBKDF2
