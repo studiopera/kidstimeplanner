@@ -48,6 +48,7 @@ the child's own device (see 2.3) and invite a second parent to the family
 | Child name or nickname | Profile identification | Until the profile is deleted |
 | Emoji / avatar choice | Visual identification | Until the profile is deleted |
 | Tasks, completion logs, stars, rewards, reward requests (the reward a child asks for with stars and the parent's decision), more-time requests (5–15 extra minutes asked for during a task and the parent's decision), routines | Core app functionality | While the account is active |
+| To-do list: items written by the parent (up to 60 characters), the day an item is for, and which items were ticked on which day | The child's daily checklist | Until the profile or account is deleted; parents can delete items at any time. One-day items for a past date are deleted the next time the list is saved |
 
 Child data is bound exclusively to the parent's (account manager's) Firebase
 UID. Apart from a co-parent invited by the account manager (see 2.4), no one
@@ -56,8 +57,8 @@ can access this data (enforced server-side by Firestore Security Rules).
 ### 2.3 Child sign-in on the child's own device (optional)
 
 A parent can let a child open **only that child's own profile** on another
-phone or tablet. Nothing is created unless the parent turns this on for a
-child profile in the parent panel.
+phone, tablet or smartwatch. No child sign-in is created unless the parent
+turns this on for a child profile in the parent panel.
 
 | Data | Source | Purpose | Retention |
 |---|---|---|---|
@@ -65,6 +66,7 @@ child profile in the parent panel.
 | Child's own Apple, Google or email account (only if the parent sends an invitation to that email address) | Parent panel, then the child's sign-in | Child sign-in | Same as above; the email address in the invitation is kept only until it is accepted or removed |
 | FCM device token of the child's device | Child's device | Task reminders on that device | Until sign-in is removed or the profile/account is deleted |
 | Pairing code (8 digits) | Parent panel | Connecting the child's device (phone, tablet or watch) to the profile without typing a username and password | Valid for 10 minutes; deleted when used, replaced by a new code, or when the child sign-in is removed. An unused code is deleted automatically within about 25 hours after it expires |
+| Sign-in record of a device connected with a code (random account ID, device type: phone/tablet or watch, connection date) | Child's device, server | Linking the device to that child profile only; no email or password is requested | Until the parent removes the sign-in, deletes the profile, or deletes the account |
 | Failed code attempt counters: the device session's ID and a hash of the IP address and of its network block | Server, only when a wrong code is entered | Preventing codes from being guessed | Deleted automatically within about 25 hours after the last failed attempt; the IP address is not kept in readable form in these records |
 
 A child account can only read the tasks, rewards and goals of its own
@@ -72,6 +74,8 @@ profile, mark its own tasks as completed, and ask the parent for a reward
 with its stars and ask for more time during a task (the parent approves or
 declines each request). It cannot open
 the parent panel, make purchases, change settings, or see other children.
+The child can see the to-do list and tick items; only parents can edit the
+list.
 
 ### 2.4 Second parent — family sharing (optional)
 
@@ -103,7 +107,7 @@ their family; it is not sharing data with third parties.
 
 | Data | Purpose | Retention |
 |---|---|---|
-| Crash logs (Firebase Crashlytics) | Debugging | Firebase default (~90 days) |
+| Crash logs and, when signed in, the account's random user ID (Firebase UID). On a child's own device this is the ID of the child sign-in account. No name or email address is sent with this ID (Firebase Crashlytics) | Finding and fixing errors, and recognizing repeated errors on the same account | Firebase default (~90 days) |
 | Device OS version (collected by Firebase) | Infrastructure compatibility | Firebase default |
 
 The app does **not** collect location, contacts, microphone, calendar,
@@ -116,7 +120,7 @@ The following data processors are used solely to operate the service:
 
 | Service provider | Data | Purpose | Agreement |
 |---|---|---|---|
-| Google Firebase (Auth, Firestore, Storage, Functions, Messaging) | All account & app data | Hosting and database | Google Data Processing Agreement (DPA) |
+| Google Firebase (Auth, Firestore, Storage, Functions, Messaging, Crashlytics) | All account & app data, crash logs | Hosting, database and debugging | Google Data Processing Agreement (DPA) |
 | Google Play Billing | Subscription receipt | Premium verification | Google Play Developer Agreement |
 | Apple App Store (In-App Purchase) | Subscription receipt | Premium verification | Apple Developer Program License Agreement |
 | Sign in with Apple | Email (may be a private relay address) + name | Login | Apple privacy policy |

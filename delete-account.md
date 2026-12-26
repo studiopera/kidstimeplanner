@@ -21,6 +21,7 @@ email address of your account to **studioperaturkey@gmail.com** with the subject
 
 - Parent account (email address, display name, sign-in record)
 - All child profiles, tasks, completion history, stars, rewards, reward and more-time requests, routines and goals
+- To-do lists and their ticks, and unused device pairing codes
 - Child sign-in accounts created for the children's own devices
 - Family sharing: the co-parent's connection to the family and any open invite codes
 - Device notification tokens
@@ -38,8 +39,9 @@ deleted.
 - Purchase records required by tax or accounting law are kept by Google Play or
   the Apple App Store for the period required by law. We do not keep payment
   card details.
-- Anonymous crash logs (Firebase Crashlytics) expire automatically after about
-  90 days.
+- Crash logs (Firebase Crashlytics) may contain the account's random user ID, but
+  no name or email address is sent with it. They expire automatically after
+  about 90 days.
 
 ## Deleting some data without deleting the account
 
@@ -69,6 +71,7 @@ deleted.
 
 - Ebeveyn hesabı (e-posta adresi, görünen ad, giriş kaydı)
 - Tüm çocuk profilleri, görevler, tamamlama geçmişi, yıldızlar, ödüller, ödül ve ek süre istekleri, rutinler ve hedefler
+- Yapılacaklar listeleri ve işaretleri, kullanılmamış cihaz eşleştirme kodları
 - Çocukların kendi cihazları için oluşturulan çocuk giriş hesapları
 - Aile hesabı: ortak ebeveynin aileyle bağlantısı ve açık davet kodları
 - Cihaz bildirim token'ları
@@ -85,8 +88,9 @@ verisi hesap yöneticisine aittir ve silinmez.
 - Vergi veya muhasebe mevzuatının gerektirdiği satın alma kayıtları Google Play
   veya Apple App Store tarafından yasal süre boyunca saklanır. Kart bilgisi
   bizde tutulmaz.
-- Anonim hata kayıtları (Firebase Crashlytics) yaklaşık 90 gün sonra
-  kendiliğinden silinir.
+- Hata kayıtları (Firebase Crashlytics) hesabın rastgele kullanıcı kimliğini
+  içerebilir; bu kimlikle birlikte ad veya e-posta gönderilmez. Yaklaşık 90 gün
+  sonra kendiliğinden silinir.
 
 ## Hesabı silmeden bazı verileri silmek
 

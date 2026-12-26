@@ -47,6 +47,7 @@ edebilir (bkz. 2.4). Uygulama:
 | Çocuğun adı veya takma adı | Profili tanıma | Profil silinene kadar |
 | Emoji / avatar seçimi | Görsel tanım | Profil silinene kadar |
 | Görevler, tamamlanma kayıtları, yıldızlar, ödüller, ödül istekleri (çocuğun yıldızlarıyla istediği ödül ve ebeveynin kararı), ek süre istekleri (görev sırasında istenen 5–15 dk ve ebeveynin kararı), rutinler | Uygulamanın temel işlevi | Hesap aktif olduğu sürece |
+| Yapılacaklar listesi: ebeveynin yazdığı maddeler (en fazla 60 karakter), maddenin günü ve hangi gün hangi maddenin işaretlendiği | Çocuğun günlük kontrol listesi | Profil veya hesap silinene kadar; ebeveyn maddeleri istediği an silebilir. Geçmiş bir güne ait tek günlük maddeler, liste bir sonraki kez kaydedildiğinde silinir |
 
 Çocuk verisi yalnızca ebeveynin (hesap yöneticisinin) Firebase UID'sine
 bağlıdır. Hesap yöneticisinin davet ettiği ortak ebeveyn (bkz. 2.4) dışında
@@ -55,9 +56,9 @@ zorunludur).
 
 ### 2.3 Çocuğun kendi cihazından girişi (isteğe bağlı)
 
-Ebeveyn, çocuğunun başka bir telefon veya tablette **yalnızca kendi çocuk
-profilini** açabilmesine izin verebilir. Ebeveyn bunu ebeveyn panelinde bir
-çocuk profili için açmadıkça hiçbir şey oluşturulmaz.
+Ebeveyn, çocuğunun başka bir telefonda, tablette veya akıllı saatte **yalnızca
+kendi çocuk profilini** açabilmesine izin verebilir. Ebeveyn bunu ebeveyn
+panelinde bir çocuk profili için açmadıkça çocuk girişi oluşturulmaz.
 
 | Veri | Nereden | Amaç | Saklama |
 |---|---|---|---|
@@ -65,13 +66,15 @@ profilini** açabilmesine izin verebilir. Ebeveyn bunu ebeveyn panelinde bir
 | Çocuğun kendi Apple, Google veya e-posta hesabı (yalnızca ebeveyn o adrese davet gönderirse) | Ebeveyn paneli, ardından çocuğun girişi | Çocuğun girişi | Yukarıdakiyle aynı; davetteki e-posta adresi yalnızca davet kabul edilene veya kaldırılana kadar tutulur |
 | Çocuk cihazının FCM token'ı | Çocuğun cihazı | O cihazda görev hatırlatmaları | Giriş kaldırılana veya profil/hesap silinene kadar |
 | Eşleştirme kodu (8 haneli) | Ebeveyn paneli | Çocuğun cihazını (telefon, tablet veya saat) kullanıcı adı ve şifre yazmadan profiline bağlamak | 10 dakika geçerlidir; kullanılınca, yenisi üretilince veya çocuk girişi kaldırılınca silinir. Kullanılmayan kod, süresi dolduktan sonra en geç yaklaşık 25 saat içinde otomatik silinir |
+| Kodla bağlanan cihazın oturum kaydı (rastgele hesap kimliği, cihaz türü: telefon/tablet veya saat, bağlanma tarihi) | Çocuğun cihazı, sunucu | Cihazı yalnızca o çocuk profiline bağlamak; e-posta veya şifre istenmez | Ebeveyn girişi kaldırana, profili veya hesabı silene kadar |
 | Hatalı kod denemesi sayaçları: cihaz oturumunun kimliği, IP adresinin ve ağ bloğunun özeti (hash) | Sunucu, yalnızca hatalı kod girildiğinde | Kodların tahmin edilmesini önlemek | Son hatalı denemeden sonra en geç yaklaşık 25 saat içinde otomatik silinir; IP adresi bu kayıtlarda açık hâliyle tutulmaz |
 
 Çocuk hesabı yalnızca kendi profiline ait görevleri, ödülleri ve hedefleri
 görebilir, kendi görevlerini tamamlandı olarak işaretleyebilir ve
 yıldızlarıyla ebeveyninden ödül, görev sırasında da ek süre isteyebilir
 (istekleri ebeveyn onaylar ya da reddeder). Ebeveyn panelini açamaz, satın alma yapamaz, ayarları
-değiştiremez, diğer çocukları göremez.
+değiştiremez, diğer çocukları göremez. Çocuk, yapılacaklar listesini görür ve
+maddeleri işaretleyebilir; listeyi yalnızca ebeveynler düzenler.
 
 ### 2.4 İkinci ebeveyn — aile hesabı (isteğe bağlı)
 
@@ -102,7 +105,7 @@ yetişkinle yaptığı bir paylaşımdır; üçüncü taraflarla veri paylaşım
 
 | Veri | Amaç | Saklama |
 |---|---|---|
-| Hata günlükleri (Firebase Crashlytics) | Hata gidermek | Firebase varsayılan (~90 gün) |
+| Hata günlükleri ve oturum açıksa hesabın rastgele kullanıcı kimliği (Firebase UID). Çocuğun kendi cihazında bu, çocuk giriş hesabının kimliğidir. Bu kimlikle birlikte ad veya e-posta gönderilmez (Firebase Crashlytics) | Hatayı bulup gidermek, aynı hesapta yinelenen hataları ayırt etmek | Firebase varsayılan (~90 gün) |
 | Cihaz işletim sistemi sürümü (Firebase tarafından) | Altyapı uyumluluğu | Firebase varsayılan süresi |
 
 Uygulamada konum, kişi listesi, mikrofon, takvim, SMS, IMEI veya reklam
@@ -115,7 +118,7 @@ veri işleyenler yalnızca hizmetin sağlanması için kullanılır:
 
 | Hizmet sağlayıcı | Hangi veri | Amaç | Sözleşmesi |
 |---|---|---|---|
-| Google Firebase (Auth, Firestore, Storage, Functions, Messaging) | Tüm hesap & uygulama verisi | Hosting ve veritabanı | Google Veri İşleme Sözleşmesi (DPA) |
+| Google Firebase (Auth, Firestore, Storage, Functions, Messaging, Crashlytics) | Tüm hesap & uygulama verisi, hata günlükleri | Hosting, veritabanı ve hata giderme | Google Veri İşleme Sözleşmesi (DPA) |
 | Google Play Billing | Abonelik makbuzu | Premium doğrulama | Google Play geliştirici sözleşmesi |
 | Apple App Store (Uygulama İçi Satın Alma) | Abonelik makbuzu | Premium doğrulama | Apple Developer Program lisans sözleşmesi |
 | Apple ile Giriş | E-posta (gizli yönlendirme adresi olabilir) + ad | Giriş | Apple gizlilik politikası |
